@@ -22,13 +22,14 @@
 <style>
 :root{
   --bg:#f4f4f1; --surface:#ffffff; --surface2:#eceee9; --ink:#17211c; --ink2:#4c5a52; --ink3:#7d8a81;
-  --line:#dde2db; --pine:#173f35; --pine2:#0f2d26; --clay:#c0532f; --clay-soft:#f7e8e1;
+  --line:#dde2db; --frame:rgba(23,33,28,.42); /* header icon frames: clearly visible, unlike --line */
+  --pine:#173f35; --pine2:#0f2d26; --clay:#c0532f; --clay-soft:#f7e8e1;
   --badge:#c2410c; /* count badges: deep enough for a crisp white number */
   --gold:#a87b2d; --ok:#1e7a4f; --shadow:0 1px 2px rgba(23,33,28,.05),0 10px 30px -18px rgba(23,33,28,.28);
   --shadow-lg:0 24px 60px -24px rgba(15,45,38,.45); --r:18px;
   --serif:"Newsreader","Noto Serif Devanagari",Georgia,serif; --sans:"Public Sans","Noto Sans Devanagari",-apple-system,"Segoe UI",sans-serif;
 }
-html[data-theme="dark"]{--bg:#000000;--surface:#0d0d0d;--surface2:#171717;--ink:#f5f5f2;--ink2:#c9c9c4;--ink3:#9a9a94;--line:#262626;--pine:#f2c230;--pine2:#d9a90f;--clay:#f2c230;--clay-soft:#2a230d;--badge:#f2c230;--gold:#f2c230;--ok:#3fae72;--shadow:0 1px 2px rgba(0,0,0,.6),0 12px 32px -18px rgba(0,0,0,.9);--shadow-lg:0 24px 60px -24px rgba(0,0,0,.95)}
+html[data-theme="dark"]{--bg:#000000;--surface:#0d0d0d;--surface2:#171717;--ink:#f5f5f2;--ink2:#c9c9c4;--ink3:#9a9a94;--line:#262626;--frame:rgba(242,194,48,.78);--pine:#f2c230;--pine2:#d9a90f;--clay:#f2c230;--clay-soft:#2a230d;--badge:#f2c230;--gold:#f2c230;--ok:#3fae72;--shadow:0 1px 2px rgba(0,0,0,.6),0 12px 32px -18px rgba(0,0,0,.9);--shadow-lg:0 24px 60px -24px rgba(0,0,0,.95)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth;scroll-padding-top:76px;scroll-padding-bottom:128px}
 body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.5;
@@ -163,7 +164,7 @@ body.splash-on{overflow:hidden}
 .auth-panel{flex:1;display:flex;align-items:center;justify-content:center;
   padding:10px 20px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .auth-card{width:min(360px,100%);animation:rise .55s cubic-bezier(.22,.9,.3,1) both}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes rise{from{transform:translateY(14px)}to{transform:none}}
 .auth-head{text-align:center;margin-bottom:14px}
 .auth-head h2{font-size:32px;line-height:1.08;font-weight:550}
 .auth-head .lede{color:var(--ink2);margin:8px auto 0;font-size:14.5px;max-width:34ch}
@@ -258,8 +259,8 @@ html[data-theme="dark"] .browse-link{color:#f2c230}
 .topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .topbar-in{max-width:1240px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:12px}
 .topbar .logo{gap:8px}
-.topbar .logo-mark{width:32px;height:32px;border-radius:10px}
-.topbar .logo-mark svg{width:26px;height:26px}
+.topbar .logo-mark{width:36px;height:36px;border-radius:11px;border:1px solid var(--frame)}
+.topbar .logo-mark svg{width:28px;height:28px}
 .topbar .logo-name{font-size:20px}
 .topnav{display:none;gap:4px;margin-left:14px}
 .topnav button{min-height:36px;padding:0 13px;font-size:14px;border-radius:999px;font-weight:600;color:var(--ink2);transition:all .18s}
@@ -270,7 +271,7 @@ html[data-theme="dark"] .browse-link{color:#f2c230}
 .topnav .topnav-bell .bell-badge{top:-4px;right:-4px}
 .top-actions{margin-left:auto;display:flex;align-items:center;gap:7px}
 .plan-pill{display:none;align-items:center;gap:7px;font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;background:var(--clay-soft);color:var(--clay);min-height:34px}
-.avatar{width:34px;height:34px;border-radius:50%;background:var(--pine);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.avatar{width:34px;height:34px;min-height:0;border-radius:50%;background:var(--pine);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
 .wrap{max-width:1240px;margin:0 auto;padding:0 18px}
 .view{display:none}
 .view.on{display:block;animation:viewin .44s cubic-bezier(.22,1,.36,1) both}
@@ -345,13 +346,13 @@ html.theme-anim body,html.theme-anim .card,html.theme-anim .topbar,html.theme-an
 html.theme-anim .sheet,html.theme-anim .detail,html.theme-anim .input,html.theme-anim .chip,
 html.theme-anim .btn,html.theme-anim .searchbar,html.theme-anim .plan,html.theme-anim .owner-card,
 html.theme-anim .menu-list,html.theme-anim .profile-card,html.theme-anim .ob-card,html.theme-anim .perm-card,
-html.theme-anim .assist-panel,html.theme-anim .hdr-btn,html.theme-anim .tag,html.theme-anim .d-spec,
+html.theme-anim .assist-panel,html.theme-anim .hdr-btn,html.theme-anim .topbar .logo-mark,html.theme-anim .tag,html.theme-anim .d-spec,
 html.theme-anim .amen,html.theme-anim .location-bar,html.theme-anim .pref-card,html.theme-anim .perm-profile{
   transition:background-color .38s ease,border-color .38s ease,color .38s ease}
-.hdr-btn{height:34px;min-width:34px;border-radius:999px;border:1px solid var(--line);background:var(--surface);
+.hdr-btn{height:34px;min-height:0;min-width:34px;border-radius:999px;border:1px solid var(--frame);background:var(--surface);
   display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 9px;flex:none;
   font-weight:800;font-size:12px;color:var(--ink2);transition:transform .15s ease,border-color .15s ease,background .15s ease}
-.hdr-btn:hover{border-color:var(--ink3);color:var(--ink)}
+.hdr-btn:hover{border-color:var(--clay);color:var(--ink)}
 .hdr-btn:active{transform:scale(.93)}
 .theme-toggle{width:34px;padding:0}
 .theme-toggle svg{width:16px;height:16px}
@@ -369,14 +370,14 @@ html[lang="ne"] .lang-toggle .lg-ne{opacity:1;color:var(--clay)}
   transition:width .46s cubic-bezier(.22,1,.36,1),min-width .46s cubic-bezier(.22,1,.36,1),
     opacity .34s ease,transform .46s cubic-bezier(.22,1.25,.36,1),border-width .2s ease}
 .hdr-search svg{width:16px;height:16px;flex:none;transition:transform .46s cubic-bezier(.22,1.25,.36,1)}
-body.search-collapsed .top-actions .hdr-search{width:34px;min-width:34px;border-width:1px;opacity:1;pointer-events:auto;transform:none}
+body.search-collapsed .top-actions .hdr-search{width:36px;min-width:36px;border-width:1px;opacity:1;pointer-events:auto;transform:none}
 /* desktop + button (bottom bar is phone-only): List for owners, Request for seekers */
 .plus-top{display:none;align-items:center;gap:5px;min-height:34px;padding:0 15px;border-radius:999px;
   background:var(--clay);color:#fff;font-weight:800;font-size:13px;flex:none;
   box-shadow:0 10px 20px -10px rgba(192,83,47,.85);transition:transform .2s ease,filter .2s ease}
 .plus-top:hover{filter:brightness(1.06)} .plus-top:active{transform:scale(.95)}
 @media(min-width:960px){.plus-top{display:inline-flex}}
-@media(max-width:700px){body.search-collapsed .top-actions .hdr-search{width:32px;min-width:32px}}
+@media(max-width:700px){body.search-collapsed .top-actions .hdr-search{width:34px;min-width:34px}}
 /* dark-mode refinements so every screen sits properly at night */
 
 html[data-theme="dark"] .toast{border:1px solid var(--line)}
@@ -401,7 +402,7 @@ html[data-theme="dark"] .menu-badge,html[data-theme="dark"] .opt-card .tick,html
 html[data-theme="dark"] .ai-parse button.apply,html[data-theme="dark"] .notif-swipe .swipe-bg{color:#141005}
 html[data-theme="dark"] .btn-primary,html[data-theme="dark"] .btn-clay{box-shadow:0 10px 22px -12px rgba(242,194,48,.55)}
 html[data-theme="dark"] .bottomnav .fab{box-shadow:0 10px 20px -9px rgba(242,194,48,.7)}
-html[data-theme="dark"] .logo-mark,html[data-theme="dark"] .splash-mark{background:#111;border:1px solid rgba(242,194,48,.45);box-shadow:none}
+html[data-theme="dark"] .logo-mark,html[data-theme="dark"] .splash-mark{background:#111;border:1px solid var(--frame);box-shadow:none}
 html[data-theme="dark"] .toast{background:#161616;color:var(--ink);border:1px solid rgba(242,194,48,.4)}
 html[data-theme="dark"] .price-badge b{color:#f2c230}
 html[data-theme="dark"] .switch i{background:#8a8a84}
@@ -416,8 +417,8 @@ html[data-theme="dark"] .plan.featured .kicker{color:#f2c230}
 @media(max-width:700px){
   .topbar-in{padding:7px 12px;gap:8px}
   .topbar .logo{gap:7px}
-  .topbar .logo-mark{width:30px;height:30px;border-radius:9px}
-  .topbar .logo-mark svg{width:24px;height:24px}
+  .topbar .logo-mark{width:34px;height:34px;border-radius:10px}
+  .topbar .logo-mark svg{width:27px;height:27px}
   .topbar .logo-name{font-size:19px}
   .top-actions{gap:6px}
   .hdr-btn{height:32px;min-width:32px;padding:0 8px;font-size:11.5px}
@@ -1696,6 +1697,258 @@ html[data-theme="dark"] .notif-empty .n-icon{color:#f2c230}
   .bell-badge.pop,.notif-bell-btn.ring svg,.notif-settings-flash{animation:none}
 }
 </style>
+<style>
+/* ============================================================
+   Box & breathing pass — one spacing system for every screen.
+   Gutter 18px everywhere (header, feed, forms, detail align on
+   the same edge), card padding 17–18px, section gaps 14–24px,
+   fixed-height tab bar, and no floating element covering the
+   content it floats over.
+   ============================================================ */
+.wrap{padding-left:18px;padding-right:18px}
+.topbar{background:color-mix(in srgb,var(--bg) 94%,transparent)}
+.topbar-in{padding:8px 18px}
+.hdr-btn{height:36px;min-width:36px}
+.theme-toggle{width:36px}
+.top-actions .avatar{width:36px;height:36px}
+.page-head{padding:18px 0 4px}
+.page-head h1{font-size:27px}
+.list-wrap{padding-top:18px}
+.list-wrap h1{font-size:28px;line-height:1.16}
+.field{margin-bottom:14px}
+.field label{margin-bottom:7px;font-size:13.5px}
+.input,select.input,textarea.input{min-height:48px;padding:12px 15px;border-radius:14px}
+.input::placeholder{font-size:14px}
+.chip{min-height:38px;padding:0 15px}
+.chip-wrap{gap:8px}
+.btn{min-height:46px}
+
+/* tab bar: one fixed height on every tab — the active label and
+   the centre + button no longer make the bar grow or shrink */
+.bottomnav{width:min(480px,calc(100% - 24px));padding:5px;
+  bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.bottomnav button{height:50px;min-height:50px;padding:2px 1px;gap:0}
+.bottomnav .fab{width:32px;height:32px}
+.bottomnav .fab svg{width:17px;height:17px}
+.bottomnav .bell-badge{top:2px;right:calc(50% - 23px)}
+main{padding-bottom:calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+
+/* Ask AI + toast float clear of the tab bar and of open sheets */
+.assist-fab{right:18px;width:44px;height:44px;min-height:44px;
+  bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.assist-panel{left:14px;right:14px;
+  bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  max-height:min(620px,calc(100dvh - 168px))}
+.assist-msgs{padding:16px 16px 8px}
+.a-chips{gap:8px}
+.toast{bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  padding:11px 17px;max-width:min(88vw,340px)}
+body:has(.sheet.on) .toast,body:has(.perm-overlay.on) .toast,
+body:has(.onboard.on) .toast,body:has(.detail.on) .toast{
+  bottom:auto;top:calc(14px + env(safe-area-inset-top,0px))}
+
+/* home: calmer top stack, first card sooner, nothing clipped */
+.hero{padding:18px 0 0}
+.hero h1{font-size:27px;line-height:1.16;max-width:22ch}
+.searchbar{margin-top:16px;padding:4px 4px 4px 15px;border-radius:17px}
+.searchbar input{min-height:42px}
+.searchbar input::placeholder{font-size:13.5px}
+.filter-btn{min-height:42px;padding:0 15px}
+.quick-wrap{padding-top:12px;gap:7px}
+.quick-row{gap:7px;padding-right:22px;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 24px),transparent 100%);
+  mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 24px),transparent 100%)}
+.quick-row .chip{min-height:34px;padding:0 13px}
+.loc-pin{width:34px;height:34px}
+.location-bar{margin-top:12px;padding:7px 7px 7px 11px;border-radius:16px;gap:8px}
+.location-bar .btn{min-height:37px;padding:0 15px}
+.feed-tabs{margin-top:14px}
+.feed-tabs .seg button{min-height:41px}
+.ai-banner{margin-top:14px;padding:3px 2px}
+.feed-head.slim{margin:12px 0 2px}
+.active-filters{margin-top:10px}
+.feed{gap:24px;margin-top:14px}
+.card{border-radius:22px}
+.g-slide{aspect-ratio:16/11}
+.price-badge{top:12px;left:12px;padding:6px 11px;border-radius:12px}
+.price-badge b{font-size:16.5px}
+.type-badge{top:12px;right:12px;padding:5px 10px}
+.g-label{left:12px;bottom:12px}
+.g-count{right:12px;bottom:12px}
+.card-owner{padding:13px 12px 11px 16px;gap:10px}
+.card-owner .avatar{width:36px;height:36px}
+.card-body{padding:15px 17px 16px}
+.card-body h3{font-size:18px;line-height:1.3}
+.loc{margin-top:5px}
+.specs{gap:8px 16px;margin-top:10px}
+.card-view{margin-top:9px;padding:6px 2px;min-height:36px}
+.card.wanted .card-owner{padding:15px 17px 0}
+.card.wanted .card-body{padding:11px 17px 15px}
+.wanted-budget{margin-top:6px}
+.wanted-meta{gap:5px 16px;margin-top:11px}
+.wanted-meta-item{white-space:nowrap}
+.empty{padding:36px 22px;margin-top:16px;border-radius:20px}
+.how{margin:48px 0 8px;gap:22px}
+footer.site{margin-top:24px;padding:18px 0 10px}
+
+/* detail: even spec boxes, slimmer area box, aligned bar */
+.detail-bar-in{padding:10px 18px}
+.detail-bar .save-btn{width:40px;height:40px;margin:0;flex:none;
+  background:var(--surface);border:1px solid var(--line)}
+.detail-wrap{padding:14px 18px calc(108px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.d-gallery{border-radius:22px}
+.d-grid{gap:16px;margin-top:16px}
+.d-title h1{font-size:26px;line-height:1.18}
+.d-listed{border-radius:13px;padding:8px 12px;line-height:1.4;align-items:flex-start}
+.d-listed svg{margin-top:2px;flex:none}
+.d-specs{gap:10px;margin-top:16px}
+.d-spec{padding:13px 14px;border-radius:15px}
+.d-spec b{margin-top:6px}
+.d-section{margin-top:24px}
+.d-section h2{margin-bottom:12px}
+.amen-grid{gap:9px}
+.amen{padding:11px 13px;border-radius:14px}
+.cond-list{gap:9px}
+.cond-list li{padding:12px 14px;border-radius:14px;align-items:flex-start}
+.area-box{border-radius:18px}
+.area-map{height:84px}
+.area-box .pad{padding:13px 16px}
+.owner-card{padding:18px;border-radius:22px}
+.owner-row{margin:14px 0;padding:13px 0}
+.contact-line{padding:7px 0}
+.lock-note{line-height:1.45;text-align:left}
+.owner-card .lock-note{justify-content:flex-start}
+.d-mobile-bar{padding:10px 18px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));gap:16px}
+.d-mobile-bar .btn{min-height:48px}
+.ai-panel{padding:16px;border-radius:18px;margin-top:16px}
+
+/* sheets & filters: footer never covers the last row */
+.sheet{padding:8px 20px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  scroll-padding-bottom:92px}
+.sheet .grab{margin:2px auto 10px}
+.sheet-head{align-items:center;margin-bottom:4px}
+.sheet h2{font-size:21px}
+.filter-group{padding:16px 0}
+.filter-group h4{margin-bottom:12px}
+input[type=range]{min-height:34px}
+.sheet-foot{padding:12px 20px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  margin:8px -20px calc(-18px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  box-shadow:0 -14px 22px -18px rgba(15,45,38,.35)}
+@media(min-width:760px){.sheet-foot{margin:8px -30px -30px;padding:14px 30px 18px}}
+
+/* forms: AI box, steps, budget pair */
+.req-ai{margin-top:18px;padding:18px;border-radius:22px}
+.req-ai-head h2{margin-top:8px}
+.req-chat{margin-top:14px}
+.req-chips{gap:8px;margin:4px 0 12px}
+.req-ai-input{gap:9px}
+.req-ai-input .btn{min-height:48px}
+.req-summary{margin-top:16px;padding:15px 16px;border-radius:16px}
+.steps{margin:20px 0 6px;gap:6px}
+.steps .st span{margin-top:8px}
+.step-pane h2{margin:18px 0 14px}
+.step-foot{margin-top:18px;gap:10px}
+.photo-grid{gap:10px}
+.check-grid{gap:9px}
+.review-box{padding:6px 16px;border-radius:18px}
+.review-row{padding:10px 0}
+@media(max-width:700px){
+  .form-grid.two.budget-grid{grid-template-columns:1fr 1fr;gap:0 12px}
+}
+
+/* profile / settings: uniform rows, aligned actions */
+.profile-card{padding:18px;gap:14px;margin-top:14px;border-radius:22px}
+.profile-card .avatar{width:52px;height:52px}
+.profile-card .btn{margin-left:66px;min-height:42px}
+.verify-card,.perm-profile{padding:16px 18px;margin-top:14px;border-radius:20px}
+.verify-row,.set-row,.perm-row{padding:12px 0;gap:12px}
+.verify-row .pr-icon,.set-row .pr-icon,.perm-row .pr-icon{
+  width:38px;height:38px;border-radius:12px}
+.verify-row .btn{min-height:41px;padding:0 17px}
+.pref-card{padding:17px 18px;margin-top:14px;border-radius:20px}
+.menu-list{margin-top:14px;border-radius:20px}
+.menu-list button{padding:12px 16px;min-height:58px;gap:13px}
+.menu-list small{margin-top:1px}
+.switch{width:50px;height:30px;min-height:30px}
+.switch i{width:24px;height:24px}
+.switch[aria-checked="true"] i{transform:translateX(20px)}
+.state-pill{padding:3px 8px}
+.perm-never{padding:12px 14px;border-radius:14px;margin-top:14px}
+@media(max-width:700px){
+  .pref-card .pref-head{gap:8px 10px}
+  .pref-card .btn{margin-left:0;width:100%;margin-top:13px;min-height:44px}
+}
+
+/* notifications: one-line meta, even rows */
+.notif-head-actions .btn{min-height:40px;padding:0 16px}
+.notif-preview-note{margin-top:12px;padding:10px 13px;border-radius:14px;align-items:center}
+.notif-group{margin:18px 2px 8px}
+.notif-card{border-radius:20px}
+.notif-row{padding:15px 16px;gap:12px}
+.notif-row .n-icon{width:38px;height:38px;border-radius:12px}
+.notif-row .n-title{font-size:14.5px}
+.notif-row .n-meta{margin-top:8px;gap:6px 8px}
+.notif-row .n-dot{margin-top:6px}
+
+/* plans: badge clears the card above it */
+.plans-hero{padding:16px 0 2px}
+.plan-grid{gap:16px;margin-top:18px}
+.plan{padding:20px;border-radius:22px}
+.plan .amount{font-size:34px;margin:13px 0 2px}
+.plan ul{gap:9px;margin:15px 0 20px}
+.plan-badge{top:-12px;right:20px;padding:6px 12px}
+.free-note{padding:14px 16px;border-radius:18px;margin-top:16px;align-items:flex-start}
+
+/* onboarding & permission dialogs */
+.ob-card{padding:20px;border-radius:26px}
+.ob-top{gap:9px}
+.ob-top .ob-kicker{font-size:11px;letter-spacing:.08em;white-space:nowrap}
+.ob-skip{min-height:38px;padding:0 15px}
+.ob-progress{margin:14px 0 18px}
+.ob-step h2{font-size:26px;line-height:1.16;max-width:20ch;margin-bottom:16px}
+.opt-grid{gap:10px}
+.opt-card{padding:14px;border-radius:17px;min-height:106px}
+.opt-card svg{margin-bottom:8px}
+.role-choices{gap:11px}
+.role-choice{padding:17px 18px;border-radius:19px}
+.ob-foot{margin-top:18px}
+.perm-card{padding:22px;border-radius:26px}
+.perm-icon{width:48px;height:48px;border-radius:15px;margin-bottom:14px}
+.perm-card h2{max-width:20ch}
+.perm-points{gap:10px;margin-top:16px}
+.perm-actions{gap:10px;margin-top:20px}
+.perm-actions .btn{min-height:50px}
+@media(max-width:700px){
+  .ob-card{padding:18px}
+  .ob-top{top:-18px;margin:-18px -18px 0;padding:18px 18px 10px}
+  .ob-step h2{font-size:24px}
+  .opt-card{min-height:100px;padding:13px}
+  .perm-card{padding:20px}
+}
+
+/* login: image and form share the screen, no dead space below */
+.auth-visual .logo-name{text-shadow:0 1px 14px rgba(10,28,23,.55)}
+@media(max-width:959px){
+  .auth-visual{height:clamp(198px,25.5dvh,234px)}
+  #auth.signup .auth-visual{height:clamp(150px,18dvh,180px)}
+  .auth-panel{padding:14px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .auth-head{margin-bottom:15px}
+  .auth-tabs{margin-bottom:16px}
+  .auth-card .field{margin-bottom:13px}
+  .divider{margin:17px 0 14px}
+  .browse-link{margin-top:12px}
+}
+@media(max-width:700px){
+  .topbar-in{padding:7px 18px;gap:7px}
+  .wrap{padding-left:18px;padding-right:18px}
+  .hdr-btn{height:34px;min-width:34px}
+  .theme-toggle{width:34px}
+  .top-actions .avatar{width:34px;height:34px}
+  .hero h1{font-size:26px}
+  .d-gallery .g-slide{aspect-ratio:4/3.2}
+  .g-slide{aspect-ratio:16/11}
+}
+</style>
 
 <!-- onboarding personalization pop-up -->
 <div class="onboard" id="onboard" role="dialog" aria-modal="true" aria-label="Personalise Basai"></div>
@@ -2964,7 +3217,7 @@ function syncFeedSeg(){
   $("#feedTabWanted").classList.toggle("on",wanted);
   $("#wantedCount").textContent=state.requests.length;
   var inp=$("#searchInput");
-  var ph=wanted?"Search wanted: 2 BHK in Lalitpur":"Try: 2 BHK under 25k";
+  var ph=wanted?"Try: 2 BHK in Lalitpur":"Try: 2 BHK under 25k";
   if(inp&&inp.getAttribute("placeholder")!==ph)inp.setAttribute("placeholder",ph);
   var hero=$("#heroTitle");
   if(hero){
@@ -3263,12 +3516,12 @@ function renderRequestForm(){
    '<div class="step-pane on" style="margin-top:8px">'+
    '<div id="reqKindField">'+field("What are you looking for?",chipGroup("reqkind",Object.keys(REQ_KINDS),d.kind))+"</div>"+
    field("Where do you want to live?",
-     locPickerHTML("rLoc",getLoc(d.locId),"Search your real area, city or district — e.g. Jhamsikhel, Dharan, Okhaldhunga")+
+     locPickerHTML("rLoc",getLoc(d.locId),"Area, city or district")+
      '<div class="loc-picked" id="rLocPicked"></div>',
      )+
-   '<div class="form-grid two">'+
-   field("Budget from (Rs / month)",'<input class="input" id="rMin" type="number" inputmode="numeric" placeholder="e.g. 15000" value="'+esc(d.min)+'">')+
-   field("Budget up to (Rs / month)",'<input class="input" id="rMax" type="number" inputmode="numeric" placeholder="e.g. 25000" value="'+esc(d.max)+'">')+
+   '<div class="form-grid two budget-grid">'+
+   field("Budget from (Rs)",'<input class="input" id="rMin" type="number" inputmode="numeric" placeholder="e.g. 15000" value="'+esc(d.min)+'">')+
+   field("Budget up to (Rs)",'<input class="input" id="rMax" type="number" inputmode="numeric" placeholder="e.g. 25000" value="'+esc(d.max)+'">')+
    "</div>"+
    field("Needed by (DD/MM/YYYY)",'<input class="input" id="rNeeded" type="text" inputmode="numeric" autocomplete="off" placeholder="DD/MM/YYYY" value="'+esc(isoToDMY(d.neededBy))+'">',
      )+
@@ -4787,7 +5040,7 @@ function renderStep(){
   if(listStep===2){
     b.innerHTML='<div class="step-pane on"><h2>Location &amp; price</h2>'+
     field("Location",
-      locPickerHTML("lLoc",getLoc(d.locId),"Search your real area, city or district — e.g. Patan Dhoka, Bharatpur, Ilam")+
+      locPickerHTML("lLoc",getLoc(d.locId),"Area, city or district")+
       '<div class="loc-picked" id="lLocPicked"></div>',
 )+
     field("Full address (kept private)",'<input class="input" id="lAddress" placeholder="House no., street, landmark" value="'+esc(d.address)+'">',"Shown only after contact unlock.")+
@@ -6721,8 +6974,7 @@ function notifRowHTML(n){
     '<span class="n-main"><span class="n-title">'+esc(n.title)+"</span>"+
     '<span class="n-body">'+esc(n.body)+"</span>"+
     '<span class="n-meta"><span class="n-time">'+esc(ago(n.at))+"</span>"+
-    '<span class="n-tag">'+esc(meta.label)+"</span>"+
-    (n.preview?'<span class="n-tag">Preview</span>':"")+"</span></span>"+
+    '<span class="n-tag">'+esc(meta.label)+"</span></span></span>"+
     (n.thumb?'<img class="n-thumb" src="'+esc(n.thumb)+'" alt=""/>':"")+
     (n.read?'<span class="n-chev" aria-hidden="true">›</span>':'<span class="n-dot" aria-label="Unread"></span>')+
    "</button></div>";
@@ -6955,11 +7207,11 @@ if(typeof renderSettings==="function")renderSettings();
   "Contact seeker":"खोज्नेलाई सम्पर्क गर्नुहोस्","Remove my request":"मेरो अनुरोध हटाउनुहोस्",
   "Request removed from Wanted":"अनुरोध हटाइयो","/ month budget":"/ महिना बजेट",
   "Needed by":"चाहिने मिति","Needed by (DD/MM/YYYY)":"चाहिने मिति (DD/MM/YYYY)","Posted":"पोस्ट गरिएको","Close search":"खोज बन्द गर्नुहोस्",
-  "Search wanted: 2 BHK in Lalitpur":"चाहिएको खोज्नुहोस्: ललितपुरमा 2 BHK",
+  "Try: 2 BHK in Lalitpur":"जस्तै: ललितपुरमा 2 BHK",
   "Request a room,":"कोठाको अनुरोध गर्नुहोस्,","owners come to you.":"घरधनी तपाईंलाई सम्पर्क गर्छन्।",
   "No photos needed — just what you want, where, your budget and when you need it. Owners with a matching place can contact you directly.":"फोटो चाहिँदैन — तपाईंलाई के चाहिन्छ, कहाँ, बजेट कति र कहिले चाहिन्छ मात्र। मिल्ने ठाउँ भएका घरधनीले तपाईंलाई सिधै सम्पर्क गर्न सक्छन्।",
   "What are you looking for?":"तपाईं के खोज्दै हुनुहुन्छ?",
-  "Budget from (Rs / month)":"बजेटदेखि (रु / महिना)","Budget up to (Rs / month)":"बजेटसम्म (रु / महिना)",
+  "Budget from (Rs)":"बजेटदेखि (रु)","Budget up to (Rs)":"बजेटसम्म (रु)",
   "The date you want to move in by.":"तपाईं सर्न चाहनुभएको मिति।",
   "Your name":"तपाईंको नाम","Email (optional)":"इमेल (वैकल्पिक)",
   "Owners see this number to contact you. Type it in yourself — Basai never reads your contacts.":"घरधनीले तपाईंलाई सम्पर्क गर्न यो नम्बर देख्छन्। आफैं लेख्नुहोस् — बसाइले तपाईंका सम्पर्क कहिल्यै पढ्दैन।",
@@ -7035,10 +7287,10 @@ if(typeof renderSettings==="function")renderSettings();
   /* real location data */
   "Where do you want to live?":"तपाईं कहाँ बस्न चाहनुहुन्छ?",
   "Pick from the list so owners near you can find your request. Every place in Nepal is in there.":"सूचीबाट छान्नुहोस् ताकि तपाईं नजिकका घरधनीले तपाईंको अनुरोध भेट्न सकून्। नेपालका सबै ठाउँ त्यसमा छन्।",
-  "Search your real area, city or district — e.g. Jhamsikhel, Dharan, Okhaldhunga":"आफ्नो वास्तविक क्षेत्र, शहर वा जिल्ला खोज्नुहोस् — जस्तै झम्सिखेल, धरान, ओखलढुङ्गा",
+  "Area, city or district":"क्षेत्र, शहर वा जिल्ला",
   "Pick where you want to live from the location list — search your real area, city or district.":"लोकेसन सूचीबाट तपाईं बस्न चाहनुभएको ठाउँ छान्नुहोस् — आफ्नो वास्तविक क्षेत्र, शहर वा जिल्ला खोज्नुहोस्।",
   "Location":"लोकेसन",
-  "Search your real area, city or district — e.g. Patan Dhoka, Bharatpur, Ilam":"आफ्नो वास्तविक क्षेत्र, शहर वा जिल्ला खोज्नुहोस् — जस्तै पाटन ढोका, भरतपुर, इलाम",
+  "Area, city or district":"क्षेत्र, शहर वा जिल्ला",
   "Pick from the list — every area, city and district in Nepal is in there, so tenants searching near you find your place.":"सूचीबाट छान्नुहोस् — नेपालका सबै क्षेत्र, शहर र जिल्ला त्यसमा छन्, ताकि तपाईं नजिक खोज्ने भाडावालले तपाईंको ठाउँ भेट्न सकून्।",
   "Pick your location from the list — search your real area, city or district so tenants near you can find it.":"सूचीबाट आफ्नो लोकेसन छान्नुहोस् — आफ्नो वास्तविक क्षेत्र, शहर वा जिल्ला खोज्नुहोस् ताकि नजिकका भाडावालले भेट्न सकून्।",
   "Search any area, city or district in Nepal":"नेपालको कुनै पनि क्षेत्र, शहर वा जिल्ला खोज्नुहोस्",
