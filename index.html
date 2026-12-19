@@ -233,12 +233,6 @@ html[data-theme="dark"] .browse-link{color:#f2c230}
   .auth-head{margin-bottom:18px}
   .divider{margin:18px 0 15px}
   .browse-link{margin-top:12px}
-  /* language + day/night sit over the form column's top corner on desktop */
-  #auth .auth-tools{top:24px;right:28px;z-index:5}
-  #auth .auth-tools .hdr-btn{background:var(--surface);border-color:var(--line);color:var(--ink2);
-    backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:var(--shadow)}
-  #auth .auth-tools .hdr-btn:hover{color:var(--ink);border-color:var(--ink3)}
-  html[lang="en"] #auth .auth-tools .lg-en,html[lang="ne"] #auth .auth-tools .lg-ne{color:var(--clay)}
 }
 @media(max-width:959px) and (max-height:780px){
   .auth-visual{height:138px}
@@ -383,12 +377,6 @@ body.search-collapsed .top-actions .hdr-search{width:34px;min-width:34px;border-
 .plus-top:hover{filter:brightness(1.06)} .plus-top:active{transform:scale(.95)}
 @media(min-width:960px){.plus-top{display:inline-flex}}
 @media(max-width:700px){body.search-collapsed .top-actions .hdr-search{width:32px;min-width:32px}}
-/* same two buttons on the entrance photo */
-.auth-tools{position:absolute;top:18px;right:18px;z-index:3;display:flex;gap:8px}
-.auth-tools .hdr-btn{background:rgba(12,26,21,.48);border-color:rgba(255,255,255,.38);color:#fff;
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.auth-tools .hdr-btn:hover{color:#fff;border-color:rgba(255,255,255,.65)}
-html[lang="en"] .auth-tools .lg-en,html[lang="ne"] .auth-tools .lg-ne{color:#f0c9a8}
 /* dark-mode refinements so every screen sits properly at night */
 
 html[data-theme="dark"] .toast{border:1px solid var(--line)}
@@ -407,7 +395,7 @@ html[data-theme="dark"] .btn-primary,html[data-theme="dark"] .btn-clay,html[data
 html[data-theme="dark"] .avatar,html[data-theme="dark"] .af-chip,html[data-theme="dark"] .bubble.me,
 html[data-theme="dark"] .a-msg.me,html[data-theme="dark"] .ai-badge,html[data-theme="dark"] .plus-top,
 html[data-theme="dark"] .loc-pin,html[data-theme="dark"] .assist-fab,html[data-theme="dark"] .assist-head .orb,
-html[data-theme="dark"] .bottomnav .fab,html[data-theme="dark"] .wanted-pill,html[data-theme="dark"] .plan-badge,
+html[data-theme="dark"] .bottomnav .fab,html[data-theme="dark"] .plan-badge,
 html[data-theme="dark"] .filter-count,html[data-theme="dark"] .wanted-count,html[data-theme="dark"] .bell-badge,
 html[data-theme="dark"] .menu-badge,html[data-theme="dark"] .opt-card .tick,html[data-theme="dark"] .role-choice .tick,
 html[data-theme="dark"] .ai-parse button.apply,html[data-theme="dark"] .notif-swipe .swipe-bg{color:#141005}
@@ -435,7 +423,6 @@ html[data-theme="dark"] .plan.featured .kicker{color:#f2c230}
   .hdr-btn{height:32px;min-width:32px;padding:0 8px;font-size:11.5px}
   .theme-toggle{width:32px}
   .top-actions .avatar{width:32px;height:32px;font-size:12.5px}
-  .auth-tools{top:12px;right:12px;gap:7px}
 }
 </style>
 </head>
@@ -476,7 +463,7 @@ body.search-collapsed .hero .searchbar{opacity:.25;transform:translateY(-10px) s
 .searchbar .btn{min-height:38px;padding:0 17px;font-size:14px}
 .filter-btn{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 13px;font-size:13.5px;border-radius:999px;font-weight:700;background:var(--surface2);transition:background .15s;position:relative}
 .filter-btn svg{width:16px;height:16px;color:var(--ink)}
-.filter-count{position:absolute;top:-6px;right:-4px;background:var(--badge);color:#fff;font-size:11px;font-weight:800;min-width:19px;height:19px;border-radius:999px;display:grid;place-items:center;padding:0 5px;border:2px solid var(--surface)}
+.filter-count{position:absolute;top:-6px;right:-4px;background:var(--badge);color:#fff;font-size:11px;font-weight:800;min-width:19px;height:19px;border-radius:999px;display:grid;place-items:center;padding:0 5px;border:0;box-shadow:none;outline:none}
 .quick-wrap{display:flex;align-items:center;gap:6px;padding-top:12px}
 .quick-row{flex:1;min-width:0;display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;padding:0 30px 2px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
   -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 38px),transparent 100%);
@@ -592,13 +579,19 @@ html[data-theme="dark"] .card-view{color:#f2c230}
 .feed-tabs .seg button{min-height:38px;display:inline-flex;align-items:center;justify-content:center;gap:7px}
 .wanted-count{background:var(--badge);color:#fff;font-size:11px;font-weight:800;min-width:21px;height:21px;
   border-radius:999px;display:inline-grid;place-items:center;padding:0 6px}
-/* Wanted request cards: warm clay tint, no photo — clearly not a listing */
-.card.wanted{background:color-mix(in srgb,var(--clay) 6%,var(--surface));
-  border-color:color-mix(in srgb,var(--clay) 36%,var(--line))}
+/* Wanted request cards: same calm surface as the listing cards, no
+   photo — the small quiet pill is the only marker. */
+.card.wanted{background:var(--surface)}
 .card.just-posted{outline:2px solid var(--clay);outline-offset:2px}
-.wanted-pill{margin-left:auto;background:var(--clay);color:#fff;font-size:10.5px;font-weight:800;
-  letter-spacing:.1em;padding:6px 11px;border-radius:999px;text-transform:uppercase;flex:none}
-.card.wanted .card-body{padding-top:10px}
+.wanted-pill{margin-left:auto;background:var(--clay-soft);color:var(--clay);font-size:9.5px;font-weight:750;
+  letter-spacing:.08em;padding:4px 8px;border-radius:999px;text-transform:uppercase;flex:none}
+.card.wanted .card-owner{padding:16px 18px 0}
+.card.wanted .card-body{padding:12px 18px 16px}
+.card.wanted h3{font-size:18px}
+/* location + needed-by: one quiet inline row, small icons, no labels */
+.wanted-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px}
+.wanted-meta-item{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--ink2);min-width:0}
+.wanted-meta-item svg{width:14px;height:14px;color:var(--clay);flex:none}
 .card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:11px}
 .card-foot .lock-note{margin-top:0;text-align:left}
 .report-link{display:inline-flex;align-items:center;gap:5px;background:none;border:0;cursor:pointer;
@@ -629,15 +622,9 @@ html[data-theme="dark"] .rating-inline{color:#e8b64c}
 .inbox-item .ib-status{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--clay)}
 .inbox-item .ib-status.done{color:var(--ok)}
 .profile-panel{animation:viewin .45s cubic-bezier(.22,1,.36,1) both;margin-top:12px}
-.wanted-budget{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:8px}
-.wanted-budget b{font-family:var(--serif);font-size:21px;font-weight:550;line-height:1.1}
-.wanted-budget span{font-size:12.5px;color:var(--ink2);font-weight:650}
-.wanted-specs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.wanted-spec{min-width:0}
-.wanted-spec span{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;
-  letter-spacing:.07em;text-transform:uppercase;color:var(--ink3)}
-.wanted-spec span svg{width:13.5px;height:13.5px;color:var(--clay)}
-.wanted-spec b{display:block;margin-top:4px;font-size:13.5px;line-height:1.35}
+.wanted-budget{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin-top:7px}
+.wanted-budget b{font-family:var(--serif);font-size:18.5px;font-weight:550;line-height:1.1}
+.wanted-budget span{font-size:12px;color:var(--ink3);font-weight:550}
 /* AI request helper: chat panel above the request form. The seeker types
    in their own words, the AI fills the (always visible, editable) form
    below and asks one short question at a time for whatever is missing. */
@@ -1019,7 +1006,6 @@ html[data-theme="dark"] .otp-sim b{color:#f2c230}
     </div>
     <div class="auth-caption"><b>Find a place that feels like home.</b></div>
   </div>
-    <div class="auth-tools"><button type="button" class="hdr-btn lang-toggle" data-no-i18n aria-label="Switch language"><span class="lg-en">EN</span><span class="lg-sep">|</span><span class="lg-ne">ने</span></button><button type="button" class="hdr-btn theme-toggle" data-no-i18n aria-label="Switch day / night mode"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg></button></div>
 
   <div class="auth-panel">
     <div class="auth-card">
@@ -1351,6 +1337,21 @@ html[data-theme="dark"] .ai-banner .ai-go{color:#f2c230}
   padding:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) 16px}
 .onboard{transition:opacity .3s ease}
 .onboard.on{display:flex}
+/* Right after login, before the feed: the role question (and the 3
+   questions after it) is its own full screen — never a pop-up sitting
+   over the feed the user has not reached yet. */
+.onboard.entry-screen{background:var(--bg);padding:0;align-items:stretch}
+.onboard.entry-screen .ob-card{width:min(560px,100%);margin:0 auto;height:100dvh;max-height:none;
+  border-radius:0;box-shadow:none;
+  padding:calc(22px + env(safe-area-inset-top,0px)) 22px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.onboard.entry-screen .ob-top{top:calc(-22px - env(safe-area-inset-top,0px));
+  margin:calc(-22px - env(safe-area-inset-top,0px)) -22px 0;
+  padding:calc(22px + env(safe-area-inset-top,0px)) 22px 10px;border-radius:0}
+.onboard.entry-screen .ob-progress{margin:16px 0 22px}
+@media(min-width:700px){
+  .onboard.entry-screen .ob-card{padding-left:28px;padding-right:28px}
+  .onboard.entry-screen .ob-top{margin-left:-28px;margin-right:-28px;padding-left:28px;padding-right:28px}
+}
 .onboard.closing{pointer-events:none}
 .onboard.closing .ob-card{animation:obout .3s cubic-bezier(.4,0,.7,.4) both}
 @keyframes obout{to{transform:translateY(16px) scale(.97)}}
@@ -1619,10 +1620,11 @@ html[data-theme="dark"] .choice-btn svg{color:#f2c230}
 /* ---------- notifications: header bell, centre, settings ---------- */
 .bell-btn{position:relative;width:34px;padding:0}
 .bell-btn svg{width:17px;height:17px}
+/* Count badges are plain solid circles — no border, ring, outline or
+   halo of any kind, in either theme. */
 .bell-badge{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;
-  background:var(--badge);color:#fff;font-size:11px;font-weight:800;line-height:15px;text-align:center;
-  box-shadow:0 4px 10px -3px rgba(192,83,47,.8);border:2px solid var(--bg)}
-html[data-theme="dark"] .bell-badge{border-color:#000;box-shadow:0 0 0 1px rgba(242,194,48,.4),0 4px 12px -2px rgba(242,194,48,.55)}
+  background:var(--badge);color:#fff;font-size:11px;font-weight:800;line-height:19px;text-align:center;
+  border:0;box-shadow:none;outline:none}
 .bell-badge.pop{animation:bellpop .5s cubic-bezier(.22,1.4,.36,1)}
 @keyframes bellpop{35%{transform:scale(1.35)}}
 .notif-bell-btn.ring svg{animation:bellring .7s cubic-bezier(.22,1,.36,1);transform-origin:50% 12%}
@@ -1630,6 +1632,7 @@ html[data-theme="dark"] .bell-badge{border-color:#000;box-shadow:0 0 0 1px rgba(
 .menu-badge{margin-left:auto;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:var(--badge);
   color:#fff;font-size:11.5px;font-weight:800;line-height:22px;text-align:center;flex:none}
 .menu-badge + .chev{margin-left:2px}
+.wanted-count,.menu-badge{border:0;box-shadow:none;outline:none}
 @media(max-width:700px){.bell-btn{width:32px}}
 .notif-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .notif-head p{color:var(--ink2);margin:3px 0 0;font-size:13.5px;max-width:52ch}
@@ -1670,8 +1673,7 @@ html[data-theme="dark"] .notif-row .n-icon.clay{color:var(--clay)}
 .notif-row .n-tag{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
   padding:3px 8px;border-radius:999px;background:var(--surface2);color:var(--ink2)}
 .notif-row .n-thumb{width:52px;height:52px;border-radius:13px;object-fit:cover;flex:none}
-.notif-row .n-dot{width:9px;height:9px;border-radius:50%;background:var(--clay);flex:none;margin-top:7px;
-  box-shadow:0 0 0 4px color-mix(in srgb,var(--clay) 16%,transparent)}
+.notif-row .n-dot{width:9px;height:9px;border-radius:50%;background:var(--clay);flex:none;margin-top:7px}
 .notif-row .n-chev{color:var(--ink3);flex:none;margin-top:2px;font-size:17px;line-height:1}
 .notif-empty{text-align:center;padding:28px 20px;background:var(--surface);border:1px solid var(--line);
   border-radius:20px;margin-top:16px;box-shadow:var(--shadow)}
@@ -2447,7 +2449,7 @@ var state={
   notifPrefs:{radiusKm:10,types:{"new-listing":true,"new-request":true,reply:true,
     "price-drop":true,expiry:true,"ai-match":true}},
   plan:null, /* {kind:'seeker'|'owner', name, price} */
-  query:"", sort:"new", prefs:null, onboarded:false, aiBannerOff:false,
+  query:"", sort:"new", prefs:null, onboarded:false, roleChosen:false, aiBannerOff:false,
   perms:{location:"not-asked",coords:null,city:null,place:null,nearPending:null,askedLocation:false,
          photos:"not-asked",askedPhotos:false,
          notifications:"not-asked",askedNotifications:false},
@@ -2557,15 +2559,21 @@ function enterApp(name,guest,identity){
   syncRoleUI();
   if(typeof seedNotifications==="function")seedNotifications();
   renderProfileTags(); renderFeed(); renderPlans();
-  /* Logged in: first thing inside the app is the role question —
-     "Are you looking for a room, or listing one?" — then the 3
-     personalisation questions for that role. Guests just browse. */
-  var targetView=(state.onboarded&&state.role==="owner"&&!guest)?"list":"home";
-  if(guest&&state.onboarded)queueEntryPermissions(targetView);
+  /* Every login path lands here — email, Google, Facebook and create
+     account alike. If this user has not chosen owner/seeker yet, the
+     role question is the very next screen, before the feed; then the
+     3 personalisation questions for that role. A returning user who
+     already chose goes straight in. Guests just browse. */
+  var needRole=!guest&&!state.roleChosen;
+  var targetView=(state.roleChosen&&state.role==="owner"&&!guest)?"list":"home";
   showView(targetView);
-  if(!guest){openOnboarding("entry",targetView)}
-  else if(!state.onboarded){openOnboarding("entry",targetView)}
-  else if(!permOpen&&!permQueue.length){toast("Welcome to Basai — browsing is free")}
+  if(needRole){openOnboarding("entry",targetView)}
+  else if(guest&&!state.onboarded){openOnboarding("entry",targetView)}
+  else{
+    queueEntryPermissions(targetView);
+    if(!permOpen&&!permQueue.length)
+      toast(guest?"Welcome to Basai — browsing is free":"Welcome back, "+name.split(" ")[0]);
+  }
 }
 $("#authForm").addEventListener("submit",function(e){
   e.preventDefault();
@@ -3127,25 +3135,20 @@ function wantedCardHTML(r,i){
     '<span class="wanted-pill">Wanted</span></div>'+
     '<div class="card-body"><h3>Looking for '+(/^[AEIOU]/i.test(r.kind)?"an ":"a ")+esc(r.kind)+"</h3>"+
     '<div class="wanted-budget"><b>'+esc(budgetLabel(r))+'</b><span>/ month</span></div>'+
-    '<div class="wanted-specs">'+
-      '<div class="wanted-spec"><span>'+ICON.pin+"Location</span><b>"+esc(itemLocLabel(r))+"</b></div>"+
-      '<div class="wanted-spec"><span>'+ICON.clock+"Needed by</span><b>"+esc(fmtDateOnly(r.neededBy))+"</b></div>"+
+    '<div class="wanted-meta">'+
+      '<span class="wanted-meta-item">'+ICON.pin+"<span>"+esc(itemLocLabel(r))+"</span></span>"+
+      '<span class="wanted-meta-item">'+ICON.clock+"<span>Needed by</span><span>"+esc(fmtDateOnly(r.neededBy))+"</span></span>"+
     "</div>"+
-    '<div class="card-actions">'+
-      (r.mine
-        ?'<button class="btn btn-ghost" data-wanted-remove="'+r.id+'">Remove my request</button>'
-        :'<button class="btn btn-clay" data-wanted-contact="'+r.id+'">'+
-          ICON.phone.replace("<svg",'<svg width="16" height="16"')+" Contact seeker</button>")+
-    "</div>"+
-    (r.mine?"":'<div class="card-foot"><button class="report-link" data-wanted-report="'+r.id+'">'+ICON.flag+"Report</button></div>")+
+    /* One calm action, like the listing cards. Contact and Report
+       live on the detail sheet it opens. */
+    (r.mine
+      ?'<button class="card-view" data-wanted-remove="'+r.id+'">Remove my request</button>'
+      :'<button class="card-view" data-wanted-contact="'+r.id+'">View details <span class="arr" aria-hidden="true">\u2192</span></button>')+
     "</div></article>";
 }
 function wireWanted(root){
   $$("[data-wanted-contact]",root).forEach(function(b){
     b.onclick=function(){openWantedContact(b.getAttribute("data-wanted-contact"))};
-  });
-  $$("[data-wanted-report]",root).forEach(function(b){
-    b.onclick=function(){openReport("wanted",b.getAttribute("data-wanted-report"))};
   });
   $$("[data-wanted-remove]",root).forEach(function(b){
     b.onclick=function(){
@@ -3171,8 +3174,11 @@ function openWantedContact(id){
      (c.email?'<div class="contact-line">'+ICON.mail+'<a href="mailto:'+esc(c.email)+'">'+esc(c.email)+"</a></div>":"")+
    "</div>"+
    '<button class="btn btn-primary btn-block" id="wantedMsg" style="min-height:48px;margin-top:14px">Message '+esc(r.seeker.split(" ")[0])+"</button>"+
-   '<div class="lock-note">'+ICON.check+" Mention Basai when you call — posted "+esc(fmtListed(r.postedTs))+"</div>";
+   '<div class="lock-note">'+ICON.check+" Mention Basai when you call — posted "+esc(fmtListed(r.postedTs))+"</div>"+
+   (r.mine?"":'<div style="margin-top:12px;text-align:right"><button class="report-link" data-wanted-report="'+r.id+'">'+ICON.flag+"Report</button></div>");
   $("[data-close]",$("#wantedSheet")).onclick=closeSheets;
+  var repBtn=$("[data-wanted-report]",$("#wantedSheet"));
+  if(repBtn)repBtn.onclick=function(){openReport("wanted",repBtn.getAttribute("data-wanted-report"))};
   $("#wantedMsg").onclick=function(){
     if(!state.threads[r.id]){
       state.threads[r.id]=[{from:"me",text:"Namaste "+r.seeker.split(" ")[0]+
@@ -4598,6 +4604,7 @@ function renderDashboardRows(){
   }
 }
 $("#switchRoleBtn").onclick=function(){
+  if(state.user&&!state.user.guest)state.roleChosen=true;
   setRole(state.role==="owner"?"seeker":"owner");
   $("#profileMeta").textContent=state.role==="owner"?"House owner":"Room seeker";
   renderProfileTags();updateSupportSubs();renderDashboardRows();renderVerifyCard();
@@ -5443,9 +5450,12 @@ function openOnboarding(context,returnView){
   clearTimeout(obCloseTimer);
   $("#onboard").classList.remove("closing");
   var p=state.prefs;
-  /* After login/create-account the role question comes first (step -1);
-     guests and profile edits go straight to the 3 questions. */
-  var askRole=context==="entry"&&!!(state.user&&!state.user.guest);
+  /* After login/create-account the role question comes first (step -1)
+     until the user has chosen once; guests and profile edits go
+     straight to the 3 questions. */
+  var askRole=context==="entry"&&!!(state.user&&!state.user.guest)&&!state.roleChosen;
+  $("#onboard").classList.toggle("entry-screen",askRole);
+  $("#onboard").setAttribute("aria-label",askRole?"Are you looking for a room, or listing one?":"Personalise Basai");
   ob={context:context,returnView:returnView||"home",askRole:askRole,step:askRole?-1:0,
     role:(context==="edit"&&p)?p.role:((state.role==="owner"&&!(state.user&&state.user.guest))?"owner":"seeker"),
     answers:{
@@ -5466,7 +5476,7 @@ function closeOnboarding(){
   o.classList.add("closing");
   clearTimeout(obCloseTimer);
   obCloseTimer=setTimeout(function(){
-    o.classList.remove("on");o.classList.remove("closing");o.innerHTML="";
+    o.classList.remove("on");o.classList.remove("closing");o.classList.remove("entry-screen");o.innerHTML="";
     if(!$("#detail").classList.contains("on")&&!$(".sheet.on")&&!$("#permOverlay").classList.contains("on"))
       document.body.style.overflow="";
     processPermQueue();
@@ -5515,7 +5525,7 @@ function renderRoleStep(){
   $$("[data-ob-role]",$("#onboard")).forEach(function(b){b.onclick=function(){
     if(ob.advancing)return;ob.advancing=true;
     var r=b.getAttribute("data-ob-role");
-    ob.role=r;ob.rolePicked=true;setRole(r);
+    ob.role=r;ob.rolePicked=true;state.roleChosen=true;setRole(r);
     $$("[data-ob-role]",$("#onboard")).forEach(function(x){x.classList.toggle("on",x===b)});
     setTimeout(function(){
       if(!ob)return;
@@ -6851,7 +6861,7 @@ if(typeof renderSettings==="function")renderSettings();
 </script>
 <script>
 /* ================= day/night toggle + English/नेपाली language =================
-   One button each, in the header (and on the entrance screen).
+   One button each, in the header and Settings — never on the login screen.
    The choice is remembered on this device; first visit follows the phone. */
 (function(){
   var root=document.documentElement;
