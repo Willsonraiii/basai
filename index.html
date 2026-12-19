@@ -1731,13 +1731,16 @@ html[data-theme="dark"] .notif-empty .n-icon{color:#f2c230}
 .btn{min-height:46px}
 
 /* tab bar: one fixed height on every tab — the active label and
-   the centre + button no longer make the bar grow or shrink */
-.bottomnav{width:min(480px,calc(100% - 24px));padding:5px;
+   the centre + button no longer make the bar grow or shrink.
+   Slim floating pill: 42px buttons inside 3px padding. */
+.bottomnav{width:min(480px,calc(100% - 24px));padding:3px;
   bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-.bottomnav button{height:50px;min-height:50px;padding:2px 1px;gap:0}
-.bottomnav .fab{width:32px;height:32px}
-.bottomnav .fab svg{width:17px;height:17px}
-.bottomnav .bell-badge{top:2px;right:calc(50% - 23px)}
+.nav-glass{top:3px;bottom:3px}
+.bottomnav button{height:42px;min-height:42px;padding:1px;gap:0}
+.bottomnav button svg{width:20px;height:20px}
+.bottomnav .fab{width:30px;height:30px}
+.bottomnav .fab svg{width:16px;height:16px}
+.bottomnav .bell-badge{top:0;right:calc(50% - 22px)}
 main{padding-bottom:calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 
 /* Ask AI + toast float clear of the tab bar and of open sheets */
