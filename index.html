@@ -27,7 +27,7 @@ document.addEventListener("touchmove",function(e){
 <title>Basai — Rooms &amp; Homes for Rent in Nepal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500;600&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f4f4f1; --surface:#ffffff; --surface2:#eceee9; --ink:#17211c; --ink2:#4c5a52; --ink3:#7d8a81;
@@ -36,7 +36,11 @@ document.addEventListener("touchmove",function(e){
   --badge:#c2410c; /* count badges: deep enough for a crisp white number */
   --gold:#a87b2d; --ok:#1e7a4f; --shadow:0 1px 2px rgba(23,33,28,.05),0 10px 30px -18px rgba(23,33,28,.28);
   --shadow-lg:0 24px 60px -24px rgba(15,45,38,.45); --r:18px;
-  --serif:"Newsreader","Noto Serif Devanagari",Georgia,serif; --sans:"Public Sans","Noto Sans Devanagari",-apple-system,"Segoe UI",sans-serif;
+  /* One font for the whole app: Manrope (400-800). --serif and --sans are kept
+     as names only so every heading, price and label that used them follows.
+     Manrope has no Devanagari, so Nepali text falls through to Noto Sans
+     Devanagari and then the system font. */
+  --serif:"Manrope","Noto Sans Devanagari",-apple-system,"Segoe UI",sans-serif; --sans:"Manrope","Noto Sans Devanagari",-apple-system,"Segoe UI",sans-serif;
 }
 html[data-theme="dark"]{--bg:#000000;--surface:#0d0d0d;--surface2:#171717;--ink:#f5f5f2;--ink2:#c9c9c4;--ink3:#9a9a94;--line:#262626;--frame:rgba(242,194,48,.78);--pine:#f2c230;--pine2:#d9a90f;--clay:#f2c230;--clay-soft:#2a230d;--badge:#f2c230;--gold:#f2c230;--ok:#3fae72;--shadow:0 1px 2px rgba(0,0,0,.6),0 12px 32px -18px rgba(0,0,0,.9);--shadow-lg:0 24px 60px -24px rgba(0,0,0,.95)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -103,7 +107,7 @@ html[data-theme="dark"] .tag.pine{color:#f2c230}
 .logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
 /* Basai logo: custom pagoda-eaved home mark (Nepal) — cream upper eave,
    clay lower eave, arched door, clay sun echoing the wordmark dot —
-   on a deep pine tile, paired with the Newsreader "Basai." wordmark. */
+   on a deep pine tile, paired with the "Basai." wordmark. */
 .logo-mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none;
   background:linear-gradient(160deg,#1d5041 0%,#12352b 58%,#0f2d26 100%);
   box-shadow:0 10px 20px -10px rgba(23,63,53,.8),inset 0 1px 0 rgba(255,255,255,.22)}
